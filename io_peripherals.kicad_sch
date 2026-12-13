@@ -251,7 +251,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "BLB:RJ45_Wurth_7499111446"
+		(symbol "BLB:RJ45_Wuerth_7499111446_Horizontal"
 			(pin_numbers)
 			(pin_names (offset 1.016))
 			(exclude_from_sim no)
@@ -1468,7 +1468,7 @@
 	(wire (pts (xy 462.3 147.94) (xy 459.76 147.94)) (stroke (width 0) (type default)) (uuid 98aa216b-7834-46b2-bda8-af40bda104d9))
 	(label "JD" (at 459.76 147.94 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid 2974949c-2cd7-4191-abe1-d3781378baa9))
 	(symbol
-		(lib_id "BLB:RJ45_Wurth_7499111446")
+		(lib_id "BLB:RJ45_Wuerth_7499111446_Horizontal")
 		(at 475 189.53 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1478,7 +1478,7 @@
 		(uuid 02b2fba8-c500-43c0-bfa3-463e8ff68db6)
 		(property "Reference" "J16" (at 478 169.48 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "Wurth 7499111446 RJ45 1000BASE-T magjack (CT pin 1 -> GBE0_CTREF; LED pin polarity to verify)" (at 478 209.58 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "BLB:RJ45_Wurth_7499111446" (at 475 189.53 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "BLB:RJ45_Wuerth_7499111446_Horizontal" (at 475 189.53 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "~" (at 475 189.53 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 475 189.53 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid b2e82abb-21f4-4604-9a7f-5ed7f36b071e))

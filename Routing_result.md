@@ -1,12 +1,13 @@
-# Routing result (rough first pass, custom router; verify in KiCad DRC)
+# Routing result (custom router with rip-up and reroute; verify in KiCad DRC)
 
-- Signal nets routed: 150. Not routed: 102 (listed below). High-current nets deliberately not routed: VSYS, MOD_VCC, BATT, PHASE, DCIN, DCIN_F, CHG_OUT, ADAPTER_S.
-- GND GND 193/275: through-hole GND pads connect through the planes; SMD GND pads got a via. The remaining SMD GND pads still need a via.
+- Signal nets routed: 182 of 252. Not routed: 70 (listed below). High-current nets deliberately not routed: VSYS, MOD_VCC, BATT, PHASE, DCIN, DCIN_F, CHG_OUT, ADAPTER_S.
+- GND GND 192/275: through-hole GND pads connect through the planes; SMD GND pads got a via. The remaining SMD GND pads still need a via.
 - 0.15 mm traces, 0.15 mm clearance, vias 0.45/0.20 mm, orthogonal only, no length matching. Differential pairs are NOT coupled. Check your fab can do 0.15/0.15 and 0.45/0.20 vias.
-- Laptop.kicad_dru now allows 0.15 mm clearance/track width and 0.45/0.20 vias. If KiCad still flags them, lower the minimums in Board Setup > Constraints.
+- Laptop.kicad_dru allows 0.15 mm clearance/track width and 0.45/0.20 vias. If KiCad still flags them, lower the minimums in Board Setup > Constraints.
 - GND planes are not in this file: add filled zones on In1.Cu and In4.Cu (net GND), then press B.
 - Rail nets (+5V, +3V3, ...) are routed thin: widen by hand.
-- Two track ends sit on a pad edge (AUX_EN at R50, +3V3_AUX at R42); KiCad may flag them.
+- Failed nets may carry partial traces to some of their pads.
+- Two track ends sit on a pad edge (AUX_EN at R50, +3V3_AUX at R42); KiCad did not flag them last time.
 
 ## Nets the router could not route
 
@@ -35,23 +36,17 @@
 - /IO_Peripherals/SPK_L-
 - /IO_Peripherals/SPK_R+
 - /IO_Peripherals/VREF
-- /IO_Peripherals/WIFI_CLKREQ#
 - /IO_Peripherals/W_DIS1#
 - /IO_Peripherals/W_DIS2#
-- /Power_Input_Charger/BTST
 - AC_HDA_SDIN0
 - AC_HDA_SDOUT
 - BATLOW#
-- BIOS_DIS0#
 - BIOS_DIS1#
 - CB_RESET#
 - DP_A_L0
 - DP_B_AUX#
-- DP_B_L0
-- DP_B_L0#
 - DP_B_L2
 - DP_B_L3
-- DP_B_L3#
 - GBE0_CTREF
 - GBE0_LINK1000#
 - GBE0_MDI0+
@@ -62,21 +57,15 @@
 - GBE0_MDI2-
 - GBE0_MDI3+
 - GBE0_MDI3-
-- MOD_PGTH
 - PCIE_CLK_REF+
-- PCIE_TX0+
 - PEG_RX10-
-- PEG_RX12+
 - PEG_RX12-
-- PEG_RX13-
 - PEG_RX15+
 - PEG_RX5-
 - PEG_RX6-
-- PEG_RX7+
 - PEG_RX9+
 - PEG_TX0+
 - PEG_TX0-
-- PEG_TX1-
 - PEG_TX12-
 - PEG_TX13-
 - PEG_TX15+
@@ -86,7 +75,6 @@
 - PEG_TX9+
 - PEG_TX9-
 - PNL_BL_EN
-- PNL_PWR_EN
 - PWRBTN#
 - SATA0_RX+
 - SATA0_RX-
@@ -94,21 +82,87 @@
 - SATA0_TX-
 - SATA1_TX+
 - SATA1_TX-
-- SMB_CK
-- SMB_DAT
 - SMB_SDA
 - SUS_S3#
 - SUS_S5#
-- SYS_RESET#
-- TB_STAT
 - USB0+
 - USB1-
 - USB2+
-- USB2-
-- USB4+
 - USB4-
 - USB5-
 - USB_0_1_OC#
-- USB_4_5_OC#
-- VCC_RTC
+- VGA_RED
+
+## Update 2026-12-13
+J5/J6 (SATA) and J16 (RJ45) now use the real KiCad library footprints (Amphenol 10029364-001LF, Wuerth 7499111446), moved to free board areas and re-routed. SATA power pads P1-P15 are unconnected (power comes from the separate header). Checker: 0 track-pad, via-via, track-track errors; 2 borderline pad-edge ends (AUX_EN, +3V3_AUX). Still stand-ins: TPS25947, DisplayPort, M.2 Key-E, 3.5 mm TRRS, DC jack (the PJ-102AH is only rated about 5 A, too small for a 230 W adapter at 19.5 V), load/USB switch, buck and LDO blocks.
+Unrouted signal nets:
+- (S)ATA_ACT#
+- +3V3
+- +5V
+- /EC_Keyboard/KB_COL0
+- /EC_Keyboard/KB_COL1
+- /EC_Keyboard/KB_COL10
+- /EC_Keyboard/KB_COL11
+- /EC_Keyboard/KB_COL12
+- /EC_Keyboard/KB_COL13
+- /EC_Keyboard/KB_COL17
+- /EC_Keyboard/KB_COL5
+- /EC_Keyboard/KB_COL6
+- /EC_Keyboard/KB_COL7
+- /EC_Keyboard/KB_COL8
+- /EC_Keyboard/KB_COL9
+- /EC_Keyboard/KB_ROW5
+- /EC_Keyboard/KB_ROW6
+- /EC_Keyboard/LID_SW
+- /IO_Peripherals/HP_L
+- /IO_Peripherals/HP_R
+- /IO_Peripherals/SPK_L-
+- /IO_Peripherals/SPK_R+
+- /IO_Peripherals/W_DIS1#
+- /IO_Peripherals/W_DIS2#
+- AC_HDA_SDIN0
+- AC_HDA_SDOUT
+- BATLOW#
+- BIOS_DIS0#
+- BIOS_DIS1#
+- CB_RESET#
+- DP_A_L0
+- DP_B_AUX#
+- DP_B_HPD
+- DP_B_L2
+- GBE0_CTREF
+- GBE0_LINK1000#
+- GBE0_MDI0+
+- GBE0_MDI0-
+- GBE0_MDI1-
+- GBE0_MDI2+
+- GBE0_MDI3-
+- PCIE_CLK_REF+
+- PCIE_RX0+
+- PCIE_TX0+
+- PCIE_TX0-
+- PEG_RX12+
+- PEG_RX13-
+- PEG_RX5-
+- PEG_RX7+
+- PEG_RX9+
+- PEG_TX0+
+- PEG_TX0-
+- PEG_TX1-
+- PEG_TX12-
+- PEG_TX13-
+- PEG_TX15+
+- PEG_TX3-
+- PEG_TX5+
+- PEG_TX9+
+- PNL_BL_EN
+- SATA1_TX+
+- SATA1_TX-
+- SMB_CK
+- SMB_SDA
+- SUS_S3#
+- SYS_RESET#
+- USB2+
+- USB5-
+- USB_0_1_OC#
 - VGA_RED
