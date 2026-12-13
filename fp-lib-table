@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "BLB")(type "KiCad")(uri "${KIPRJMOD}/BLB.pretty")(options "")(descr "BestLaptopBuild custom and stand-in footprints"))
+)

@@ -1,0 +1,29 @@
+(version 1)
+# BestLaptopBuild starter rules: numbers are starting points, check against the fab's capabilities and impedance calculator.
+# Net names from sub-sheets carry a sheet prefix, so patterns start with *.
+(rule "PCIe PEG differential pairs"
+	(condition "A.NetName == '*PEG_*' || A.NetName == '*PCIE_*'")
+	(constraint track_width (min 0.10mm) (opt 0.13mm) (max 0.30mm))
+	(constraint diff_pair_gap (min 0.10mm) (opt 0.15mm)))
+(rule "Display DDI DP LVDS lanes"
+	(condition "A.NetName == '*DDI*' || A.NetName == '*DP_*' || A.NetName == '*LVDS_*'")
+	(constraint track_width (min 0.10mm) (opt 0.13mm) (max 0.30mm))
+	(constraint diff_pair_gap (min 0.10mm) (opt 0.15mm)))
+(rule "SATA and USB"
+	(condition "A.NetName == '*SATA*' || A.NetName == '*USB*'")
+	(constraint track_width (min 0.10mm) (opt 0.15mm) (max 0.30mm))
+	(constraint diff_pair_gap (min 0.10mm) (opt 0.15mm)))
+(rule "High-current power"
+	(condition "A.NetName == '*VSYS' || A.NetName == '*MOD_VCC' || A.NetName == '*BATT*'")
+	(constraint track_width (min 1.0mm)))
+(rule "Fine-pitch connector pads"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad'")
+	(constraint clearance (min 0.15mm)))
+(rule "Routing clearance 0.15"
+	(constraint clearance (min 0.15mm)))
+(rule "Routing track width 0.15"
+	(constraint track_width (min 0.15mm)))
+(rule "Small vias 0.45/0.20"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.45mm))
+	(constraint hole_size (min 0.20mm)))
