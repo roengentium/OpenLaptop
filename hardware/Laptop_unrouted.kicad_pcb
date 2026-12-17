@@ -11837,7 +11837,7 @@
 	(footprint "BLB:RJ45_Wuerth_7499111446_Horizontal"
 		(layer "F.Cu")
 		(uuid "0484a65e-1c16-4926-9fb2-85c0747b418d")
-		(at 41.280 72.630)
+		(at 41.280 80.130)
 		(descr "Wuerth 7499111446 RJ45 magjack, KiCad library footprint, rotated 270 deg so the mouth faces -x")
 		(path "/ac83ed26-e18f-4c3f-bd4a-daf1f50fcd97/02b2fba8-c500-43c0-bfa3-463e8ff68db6")
 		(sheetname "/IO_Peripherals/")

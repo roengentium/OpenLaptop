@@ -93,19 +93,17 @@
 - USB_0_1_OC#
 - VGA_RED
 
-## Update 2026-12-13
-J5/J6 (SATA) and J16 (RJ45) now use the real KiCad library footprints (Amphenol 10029364-001LF, Wuerth 7499111446), moved to free board areas and re-routed. SATA power pads P1-P15 are unconnected (power comes from the separate header). Checker: 0 track-pad, via-via, track-track errors; 2 borderline pad-edge ends (AUX_EN, +3V3_AUX). Still stand-ins: TPS25947, DisplayPort, M.2 Key-E, 3.5 mm TRRS, DC jack (the PJ-102AH is only rated about 5 A, too small for a 230 W adapter at 19.5 V), load/USB switch, buck and LDO blocks.
-Unrouted signal nets:
+## Update 2026-12-17
+J16 (RJ45) moved 7.5 mm down to clear the BT1 courtyard overlap reported by DRC; board re-routed: 182 of 252 signal nets routed, 70 not routed:
 - (S)ATA_ACT#
 - +3V3
 - +5V
-- /EC_Keyboard/KB_COL0
 - /EC_Keyboard/KB_COL1
 - /EC_Keyboard/KB_COL10
 - /EC_Keyboard/KB_COL11
-- /EC_Keyboard/KB_COL12
 - /EC_Keyboard/KB_COL13
 - /EC_Keyboard/KB_COL17
+- /EC_Keyboard/KB_COL3
 - /EC_Keyboard/KB_COL5
 - /EC_Keyboard/KB_COL6
 - /EC_Keyboard/KB_COL7
@@ -114,6 +112,8 @@ Unrouted signal nets:
 - /EC_Keyboard/KB_ROW5
 - /EC_Keyboard/KB_ROW6
 - /EC_Keyboard/LID_SW
+- /EC_Keyboard/TP_SCL
+- /EC_Keyboard/TP_SDA
 - /IO_Peripherals/HP_L
 - /IO_Peripherals/HP_R
 - /IO_Peripherals/SPK_L-
@@ -122,25 +122,22 @@ Unrouted signal nets:
 - /IO_Peripherals/W_DIS2#
 - AC_HDA_SDIN0
 - AC_HDA_SDOUT
-- BATLOW#
-- BIOS_DIS0#
 - BIOS_DIS1#
 - CB_RESET#
+- DP_A_AUX#
 - DP_A_L0
 - DP_B_AUX#
 - DP_B_HPD
+- DP_B_L0
 - DP_B_L2
-- GBE0_CTREF
+- DP_B_L2#
 - GBE0_LINK1000#
 - GBE0_MDI0+
-- GBE0_MDI0-
+- GBE0_MDI1+
 - GBE0_MDI1-
 - GBE0_MDI2+
-- GBE0_MDI3-
+- GBE0_MDI3+
 - PCIE_CLK_REF+
-- PCIE_RX0+
-- PCIE_TX0+
-- PCIE_TX0-
 - PEG_RX12+
 - PEG_RX13-
 - PEG_RX5-
@@ -148,21 +145,25 @@ Unrouted signal nets:
 - PEG_RX9+
 - PEG_TX0+
 - PEG_TX0-
-- PEG_TX1-
 - PEG_TX12-
 - PEG_TX13-
-- PEG_TX15+
+- PEG_TX2-
 - PEG_TX3-
 - PEG_TX5+
 - PEG_TX9+
 - PNL_BL_EN
+- PWRBTN#
 - SATA1_TX+
-- SATA1_TX-
 - SMB_CK
 - SMB_SDA
 - SUS_S3#
+- SUS_S5#
 - SYS_RESET#
-- USB2+
+- TB_STAT
+- USB1-
+- USB4+
 - USB5-
 - USB_0_1_OC#
 - VGA_RED
+
+Same open items as before: high-current nets unrouted, no GND planes, stand-in footprints for TPS25947, DisplayPort, M.2 Key-E, TRRS jack, DC jack (PJ-102AH-class jacks are only ~5 A), load/USB switch, buck and LDO blocks; J1 row mapping and J2 E-pads/holes unverified.
