@@ -19,11 +19,13 @@
 (rule "Fine-pitch connector pads"
 	(condition "A.Type == 'Pad' && B.Type == 'Pad'")
 	(constraint clearance (min 0.15mm)))
-(rule "Routing clearance 0.15"
-	(constraint clearance (min 0.15mm)))
-(rule "Routing track width 0.15"
-	(constraint track_width (min 0.15mm)))
+(rule "Routing clearance 0.10"
+	(constraint clearance (min 0.10mm)))
+(rule "Routing track width 0.10"
+	(constraint track_width (min 0.10mm)))
 (rule "Small vias 0.45/0.20"
 	(condition "A.Type == 'Via'")
 	(constraint via_diameter (min 0.45mm))
 	(constraint hole_size (min 0.20mm)))
+(rule "Hole to copper 0.2"
+	(constraint hole_clearance (min 0.20mm)))

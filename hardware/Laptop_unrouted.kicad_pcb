@@ -18201,7 +18201,7 @@
 	(footprint "Package_QFP:LQFP-100_14x14mm_P0.5mm"
 		(layer "F.Cu")
 		(uuid "81a298ea-c0dd-438b-9434-c51a63936cb4")
-		(at 223.275 101.275)
+		(at 255.975 77.975)
 		(descr "LQFP, 100 Pin (https://www.nxp.com/docs/en/package-information/SOT407-1.pdf)")
 		(tags "LQFP QFP")
 		(property "Reference" "U40"
@@ -28019,7 +28019,7 @@
 	(footprint "BLB:MXM3_TypeB_Amphenol_10151114"
 		(layer "B.Cu")
 		(uuid "c0cb2d7f-79bf-470a-b4cc-89a46f0324cf")
-		(at 168.200 52.575)
+		(at 168.200 74.575)
 		(descr "Amphenol 10151114; E pads/lengths unverified")
 		(tags "MXM")
 		(property "Reference" "J2"
