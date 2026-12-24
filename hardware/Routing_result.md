@@ -281,3 +281,14 @@ The J2 move changes where the GPU module sits in the chassis; check mechanical f
 - Zone island removal set to "always remove", which clears the isolated copper warnings after refill.
 - Added DRC rule: hole to copper min 0.20 mm (board setup says 0.25). Via drill edges to neighbouring pads are 0.23 to 0.24 mm in a few spots.
 - Known remaining error: J2 mounting hole (127.95, 74.575) is inside the J6 SATA courtyard. Needs J6 moved or the check set to warning.
+
+## 12-21 update
+
+- J6 moved +1.55 mm and J5 +1.0 mm in y so the J2 mounting hole is clear of the J6 courtyard. SATA and the nets near them were re-routed.
+- PEG_RX0- is now routed. VSYS pad 17 on U1 is now connected.
+- Still unrouted (5): KB_COL16, TP_INT#, CPVEE, PEG_TX1+, PWRBTN#. Each routes alone, but moving the nets in their way made other nets fail, so I kept the better board.
+
+## 12-23 update
+
+- Board outline shrunk from 300x200 to 272x166 mm (20,20 to 292,186) around the real parts. Ground plane polygons trimmed to match. Eight M3 mounting holes added at clear spots.
+- Parts were not moved, so all routing is kept.
