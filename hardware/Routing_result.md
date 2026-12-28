@@ -292,3 +292,36 @@ The J2 move changes where the GPU module sits in the chassis; check mechanical f
 
 - Board outline shrunk from 300x200 to 272x166 mm (20,20 to 292,186) around the real parts. Ground plane polygons trimmed to match. Eight M3 mounting holes added at clear spots.
 - Parts were not moved, so all routing is kept.
+
+## Reorganized layout (12-25): open connections
+
+Every resistor and capacitor now sits next to its chip, and keyboard connector J20 is 5 mm lower. The whole board was routed again, then the blocked nets were re-routed one at a time. 6 signal nets are still open. The previous layout (5 open nets) is kept as `Laptop_previous_layout.kicad_pcb`.
+
+Hand-route these in KiCad (press X on a pad):
+
+| Net | Pads |
+|---|---|
+| PEG_TX13+ | J1 pad D94 (187.45, 63.08); J2 pad 63 (184.7, 76.33) |
+| PEG_TX13- | J1 pad D95 (187.95, 63.08); J2 pad 61 (185.2, 76.33) |
+| /EC_Keyboard/KB_COL16 | J20 pad 25 (262.05, 98.45); U40 pad 53 (263.65, 82.97) |
+| PEG_RX1- | J1 pad C56 (168.45, 57.73); J2 pad 142 (164.95, 72.83) |
+| AC_HDA_BITCLK | U33 pad 6 (61.38, 53.42); J1 pad A32 (156.45, 45.72) |
+| PCIE_CLK_REF- | J1 pad A89 (184.95, 45.72); J14 pad 49 (74.44, 50.3); J2 pad 153 (162.2, 76.33) |
+| GND | U33 pad 7: needs a ground via |
+| VSYS | check U1 pad 17 after refilling zones |
+
+
+## 12-26 update
+Routed PEG_TX13+ and PEG_RX1- using In1/In4 where free. Still open (4): PEG_TX13-, /EC_Keyboard/KB_COL16, AC_HDA_BITCLK, PCIE_CLK_REF-. Also U33 pad 7 (GND) and U1 pad 17 (VSYS) need a manual track/via in KiCad. Run DRC again (B to fill zones, Refill zones ticked).
+
+## 12-26 (second update)
+Fixed the PEG_TX8+ via short, moved 18 passives to clear all 19 courtyard overlaps (checked against the footprint courtyards, 0 overlaps), re-routed the 32 affected nets, tied U33 pad 7 (GND) to the exposed pad. Still open (4): PEG_TX13-, /EC_Keyboard/KB_COL16, AC_HDA_BITCLK, PCIE_CLK_REF-. Check U1 pad 17 (VSYS) in KiCad.
+
+## 12-26 (third update)
+MXM socket J2 moved 32 mm down (into the empty centre of the board) to open the J1/J2 escape corridor; its ~200 nets re-routed. All previously open nets (PEG_TX13-, KB_COL16, AC_HDA_BITCLK, PCIE_CLK_REF-) are now routed; my own check shows 0 open signal nets, 0 courtyard overlaps. Run KiCad DRC to confirm. Still check U1 pad 17 (VSYS).
+
+## 12-26 (fourth update): real parts replace stand-ins
+- U11, U13: AP2112K-3.3 (SOT-23-5). U31, U32: TPS2065CDBV (SOT-23-5). U20: TPS22918DBV (SOT-23-6). Pinouts checked against the datasheets.
+- Footprint pad NUMBERS follow the schematic symbol, positions follow the real package pinout (so the schematic still matches). See BLB.pretty/LDO_AP2112K_SOT23-5, USB_TPS2065C_SOT23-5, LOAD_TPS22918_SOT23-6.
+- C33 moved 1 mm. Affected nets re-routed.
+- Still stand-ins: U10/U12 (5 V bucks, plan: TPS54531 + inductor, diode, caps), U21 (VSYS backlight switch, plan: P-MOSFET + N-MOSFET level shifter), DC jack J50. Power tracks not yet widened.
