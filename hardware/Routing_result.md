@@ -325,3 +325,11 @@ MXM socket J2 moved 32 mm down (into the empty centre of the board) to open the 
 - Footprint pad NUMBERS follow the schematic symbol, positions follow the real package pinout (so the schematic still matches). See BLB.pretty/LDO_AP2112K_SOT23-5, USB_TPS2065C_SOT23-5, LOAD_TPS22918_SOT23-6.
 - C33 moved 1 mm. Affected nets re-routed.
 - Still stand-ins: U10/U12 (5 V bucks, plan: TPS54531 + inductor, diode, caps), U21 (VSYS backlight switch, plan: P-MOSFET + N-MOSFET level shifter), DC jack J50. Power tracks not yet widened.
+
+## 12-28 (power parts, final routing pass)
+- Replaced stand-ins with real parts built from the stock KiCad libraries: U12 (+5V) and U10 (+5V_AUX) are TPS54531DDA buck converters (SOIC-8 EP) with Wurth 7447798470 4.7 uH inductors, SS54 diodes, 2x 47 uF 1210 output caps and a 10.2k/1.96k feedback divider (about 4.98 V). C110-118/R110-112 belong to U12, C120-128/R120-122 to U10.
+- Backlight switch is now Q10 (AO3401A, high side on VSYS) with Q11 (2N7002) driven by PNL_BL_EN, plus R130 47k, R131 100k, R132 100k. The divider keeps |Vgs| near 6 V at 19.5 V.
+- J50 is a CUI PJ-102AH barrel jack (stock footprint). DCIN is routed at 1.5 mm.
+- TPS54531 has no power-good pin, so PG_5V and PG_AUX have no source.
+- Power tracks widened where clearance allowed: +5V up to 0.5 mm, MOD_VCC 0.5 mm, VSYS up to 0.5 mm, +3V3 up to 0.3 mm. VSYS and MOD_VCC also have inner-layer pours (In2/In3). Re-fill zones before DRC.
+- The schematic has not been updated for the new parts (U10/U12 buck circuits, Q10, Q11, R130-132, C110-128, L10/L11, D10/D11). Check stock land patterns and the PJ-102AH footprint against datasheets before fabrication.
