@@ -333,3 +333,7 @@ MXM socket J2 moved 32 mm down (into the empty centre of the board) to open the 
 - TPS54531 has no power-good pin, so PG_5V and PG_AUX have no source.
 - Power tracks widened where clearance allowed: +5V up to 0.5 mm, MOD_VCC 0.5 mm, VSYS up to 0.5 mm, +3V3 up to 0.3 mm. VSYS and MOD_VCC also have inner-layer pours (In2/In3). Re-fill zones before DRC.
 - The schematic has not been updated for the new parts (U10/U12 buck circuits, Q10, Q11, R130-132, C110-128, L10/L11, D10/D11). Check stock land patterns and the PJ-102AH footprint against datasheets before fabrication.
+
+## 12-29 (DRC fix pass)
+- Fixed the one clearance error (VSYS track next to a MOD_VCC via) and all unconnected pads: GND/VSYS pads of the new buck and backlight parts now have vias to the planes, and +3V3 and +5V were reconnected (+3V3 now spans J14, R33-R36, C35, R30, F2, U20, J2 and the U33 pads; +5V reaches F3).
+- Widened +3V3 (up to 0.3 mm) and +5V (0.5 mm) again where clearance allows. Re-fill zones (B) before DRC.
