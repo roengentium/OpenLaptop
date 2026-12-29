@@ -11,16 +11,16 @@ total_time: "17h 12m"
 
 I haven't been documenting stuff, but I have been uploading stuff onto my github gist. Check it out. Features a backport on NVIDIA / AMD GPU, SATA drives (Texas Instruments are horrible, screw closed source.)
 
-![](https://hackclub-assets.com)
+![](https://fabricate.hackclub-assets.com/f8fd007b5369210cfe8ca421197560e7e238816517cdb236a32682c11bac3084/image-png/image.png)
 
 **Total time spent: 5h 12m**
 
-# December 29, 2026: 12/29/2026: Full System Architecture & PCB Routing
+# December 29, 2026: Actually finished.
+<!-- fabricate:entry 8452 -->
 
-Completed the full 6-layer motherboard routing (280 x 190 mm) and finalized the hardware block diagram integrating the COM Express Type 6 module (J1), MXM 3.0 Type-B 80W GPU slot (J2), bq24780S 4S2P battery charger, and embedded controller for power sequencing and SMBus.
+Essentially, I rerouted all of the electric wires and different mdouels. Stuff like that makes this awesome, I added proper SATA drivers and different keyboard minimums
 
-![Block Diagram](docs/images/block_diagram.png)
+![](https://fabricate.hackclub-assets.com/70b5184a1d52b72edf81c98cdb939e3d807425ee53a10fdc6711c6e9f2148b5f/image-png/image.png)
+.
 
-![Routed PCB](docs/images/pcb_routed.png)
-
-**Total time spent: 12h 0m**
+**Total time spent: 12h**
