@@ -3,14 +3,6 @@
 A project to build the most repairable and universal laptop motherboard. 
 Target: boot Windows, Linux, Android x86_64 and macOS (Hackintosh).
 
-## Pictures
-
-| | |
-|---|---|
-| ![Routed PCB](docs/images/pcb_routed.png) | ![Block diagram](docs/images/block_diagram.png) |
-
-The block diagram above doubles as the wiring diagram between sheets. Schematic and PCB screenshots from KiCad go in `docs/images/` (`schematic_*.png`, `pcb_kicad.png`).
-
 
 ## Design
 
